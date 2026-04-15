@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Privacy Policy for 1Route — delivery routing app by AshCore Labs" />
+  <meta property="og:title" content="Privacy Policy — 1Route" />
+  <meta property="og:description" content="1Route privacy policy. Route planning, GPS, and delivery data handled transparently." />
+  <title>Privacy Policy — 1Route</title>
+  <style>
+    :root {
+      --teal:    #0D9488;
+      --teal-dk: #0b7a70;
+      --bg:      #0a0f1a;
+      --surface: #111827;
+      --border:  rgba(13,148,136,.18);
+      --fg:      #f1f5f9;
+      --muted:   #94a3b8;
+      --link:    #2dd4bf;
+      --error:   #f87171;
+      --maxw:    820px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.7 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #062e2a 0%, #0a1a2a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 24px 44px;
+      text-align: center;
+    }
+
+    .orb {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 88px;
+      height: 88px;
+      background: radial-gradient(circle at 35% 35%, #2dd4bf, #0D9488 60%, #044038);
+      border-radius: 22px;
+      box-shadow: 0 0 40px rgba(13,148,136,.45);
+      margin-bottom: 20px;
+      font-size: 44px;
+      line-height: 1;
+    }
+
+    header h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+    header h1 span { color: var(--teal); }
+    header p { color: var(--muted); font-size: 0.95rem; }
+
+    /* ── WRAP ── */
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 48px 24px 80px; }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 44px;
+    }
+
+    .toc strong {
+      display: block;
+      color: var(--teal);
+      font-size: 0.8rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .toc ol {
+      padding-left: 1.2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 24px;
+    }
+
+    @media (max-width: 560px) { .toc ol { grid-template-columns: 1fr; } }
+
+    .toc a { color: var(--link); text-decoration: none; font-size: 0.9rem; }
+    .toc a:hover { text-decoration: underline; }
+
+    /* ── SECTIONS ── */
+    section { margin-bottom: 44px; }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--teal);
+      border-left: 3px solid var(--teal);
+      padding-left: 12px;
+      margin-bottom: 16px;
+    }
+
+    h3 { font-size: 1rem; font-weight: 600; color: var(--fg); margin: 20px 0 8px; }
+
+    p { color: var(--muted); margin-bottom: 10px; }
+
+    ul, ol { padding-left: 1.3rem; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    li strong { color: var(--fg); }
+
+    code {
+      background: rgba(13,148,136,.12);
+      border: 1px solid rgba(13,148,136,.2);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.88em;
+      color: var(--link);
+    }
+
+    /* ── PERMISSION CARDS ── */
+    .perms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .perm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .perm-card .icon  { font-size: 1.5rem; margin-bottom: 8px; }
+    .perm-card .name  { font-weight: 700; font-size: 0.92rem; color: var(--fg); margin-bottom: 4px; }
+    .perm-card .desc  { font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+    .perm-card .badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: rgba(13,148,136,.15);
+      color: var(--link);
+      border: 1px solid rgba(13,148,136,.3);
+    }
+    .perm-card .badge.optional {
+      background: rgba(148,163,184,.1);
+      color: var(--muted);
+      border-color: rgba(148,163,184,.2);
+    }
+
+    /* ── NOTICE BOX ── */
+    .notice {
+      background: rgba(13,148,136,.08);
+      border: 1px solid rgba(13,148,136,.25);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      color: #a7f3d0;
+      font-size: 0.92rem;
+    }
+
+    /* ── THIRD-PARTY TABLE ── */
+    .third-party-list { margin-top: 16px; }
+    .tp-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    .tp-item .tp-name { font-weight: 700; color: var(--fg); margin-bottom: 4px; }
+    .tp-item .tp-desc { font-size: 0.88rem; color: var(--muted); }
+    .tp-item a { color: var(--link); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 28px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a { color: var(--link); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .footer-brand .mini-orb {
+      width: 32px;
+      height: 32px;
+      background: radial-gradient(circle at 35% 35%, #2dd4bf, #044038);
+      border-radius: 8px;
+    }
+
+    a { color: var(--link); }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="orb">🚐</div>
+    <h1>1<span>Route</span></h1>
+    <p>Privacy Policy &nbsp;·&nbsp; iOS &amp; Android &nbsp;·&nbsp; Last Updated: April 14, 2026</p>
+  </header>
+
+  <div class="wrap">
+
+    <!-- ── SUMMARY NOTICE ── -->
+    <div class="notice">
+      🔒 <strong>Short version:</strong> 1Route uses your <strong>location</strong> to optimise delivery routes and stores
+      route &amp; delivery data in the cloud so your progress is never lost. We collect only what is needed to run the app,
+      show no ads, and never sell your data.
+    </div>
+
+    <!-- ── TABLE OF CONTENTS ── -->
+    <div class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#intro">Introduction</a></li>
+        <li><a href="#collect">Information We Collect</a></li>
+        <li><a href="#use">How We Use Information</a></li>
+        <li><a href="#permissions">App Permissions</a></li>
+        <li><a href="#third-party">Third-Party Services</a></li>
+        <li><a href="#sharing">Information Sharing</a></li>
+        <li><a href="#security">Data Security</a></li>
+        <li><a href="#retention">Data Retention</a></li>
+        <li><a href="#rights">Your Rights</a></li>
+        <li><a href="#children">Children's Privacy</a></li>
+        <li><a href="#changes">Changes to This Policy</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ol>
+    </div>
+
+    <!-- ── 1. INTRODUCTION ── -->
+    <section id="intro">
+      <h2>1. Introduction</h2>
+      <p>
+        This Privacy Policy explains how <strong>1Route</strong> ("we," "our," or "us"), developed by
+        <strong>AshCore Labs</strong>, handles information when you use our mobile application (the "App") on
+        iOS or Android.
+      </p>
+      <p>
+        1Route is a smart delivery routing app that helps dispatchers build optimised multi-stop routes and
+        helps drivers navigate them stop-by-stop with live progress tracking. To do this effectively, the App
+        uses your device location, stores route and delivery data in the cloud, and sends push notifications.
+        We collect only what is strictly necessary to provide these features.
+      </p>
+      <p>By using the App you agree to the practices described in this policy.</p>
+    </section>
+
+    <!-- ── 2. INFORMATION WE COLLECT ── -->
+    <section id="collect">
+      <h2>2. Information We Collect</h2>
+
+      <h3>2.1 Account Information</h3>
+      <p>
+        When you sign in, we collect the information needed to create your account. You may sign in using
+        <strong>Google Sign-In</strong>, in which case we receive your name, email address, and profile photo
+        from Google. This data is stored in Firebase Authentication and used solely to identify your account
+        within the App.
+      </p>
+
+      <h3>2.2 Precise Location (GPS)</h3>
+      <p>
+        The App requests access to your device's precise location to:
+      </p>
+      <ul>
+        <li>Set your current position as the route start point ("Use My Current Location")</li>
+        <li>Display your real-time position on the in-app delivery map while on duty</li>
+        <li>Enable turn-by-turn handoff to your preferred navigation app (Google Maps, Apple Maps, Waze)</li>
+      </ul>
+      <p>
+        Location is collected only while the App is in use (foreground). We do not collect background location
+        when the App is closed or in the background.
+      </p>
+
+      <h3>2.3 Delivery &amp; Route Data</h3>
+      <p>
+        Delivery stops (addresses, customer names, phone numbers, delivery amounts) and route progress
+        (current stop index, completed/failed stop IDs) are stored in <strong>Firebase Firestore</strong> and
+        locally on your device via <code>AsyncStorage</code>. This data is linked to your account so your
+        progress is preserved across devices and app restarts.
+      </p>
+
+      <h3>2.4 Route History</h3>
+      <p>
+        Completed route runs — including stop addresses, outcomes (delivered / failed), distance, and duration —
+        are saved locally on your device. This history is not uploaded to our servers unless you explicitly
+        share it.
+      </p>
+
+      <h3>2.5 Push Notification Tokens</h3>
+      <p>
+        Firebase Cloud Messaging (FCM) assigns your device a token used to send you push notifications
+        (e.g., new delivery assignments). This token is stored in Firestore linked to your account and is
+        refreshed automatically by the FCM SDK.
+      </p>
+
+      <h3>2.6 Diagnostic Data</h3>
+      <p>
+        Google Firebase and the platform app stores (Apple App Store / Google Play) may provide anonymised
+        crash reports and usage statistics. This data cannot identify you individually.
+      </p>
+
+      <h3>2.7 What We Do Not Collect</h3>
+      <ul>
+        <li>No background location when the App is not in use</li>
+        <li>No contacts, photos, camera, or microphone access</li>
+        <li>No advertising identifiers (IDFA / GAID)</li>
+        <li>No cross-app or cross-website tracking</li>
+        <li>No payment card or banking information</li>
+      </ul>
+    </section>
+
+    <!-- ── 3. HOW WE USE INFORMATION ── -->
+    <section id="use">
+      <h2>3. How We Use Information</h2>
+      <ul>
+        <li><strong>Account information</strong> — to authenticate you and associate your routes and deliveries with your account.</li>
+        <li><strong>Location</strong> — to set the route origin, show your position on the map, and hand off navigation to your preferred map app. Never used for advertising or tracking.</li>
+        <li><strong>Delivery &amp; route data</strong> — to display your stops, track progress, persist an in-progress route across app restarts, and build your delivery history.</li>
+        <li><strong>FCM token</strong> — to deliver push notifications (delivery assignments, status updates).</li>
+        <li><strong>Diagnostic data</strong> — to identify and fix crashes and technical issues.</li>
+      </ul>
+      <p>We do not use any data for advertising, profiling, or any purpose beyond operating the App.</p>
+    </section>
+
+    <!-- ── 4. APP PERMISSIONS ── -->
+    <section id="permissions">
+      <h2>4. App Permissions</h2>
+      <p>1Route requests the following device permissions. Each can be revoked in your device Settings.</p>
+
+      <div class="perms">
+        <div class="perm-card">
+          <div class="icon">📍</div>
+          <div class="name">Precise Location</div>
+          <div class="desc">Used to set the route start point from your current position and to show your location on the delivery map while on duty.</div>
+          <span class="badge">Required for routing</span>
+        </div>
+        <div class="perm-card">
+          <div class="icon">🔔</div>
+          <div class="name">Push Notifications</div>
+          <div class="desc">Used to receive delivery assignment alerts and route status updates from dispatchers.</div>
+          <span class="badge optional">Optional</span>
+        </div>
+        <div class="perm-card">
+          <div class="icon">📷</div>
+          <div class="name">Camera</div>
+          <div class="desc">Used to scan delivery labels and barcodes when adding stops. Photos are not stored or transmitted.</div>
+          <span class="badge optional">Optional</span>
+        </div>
+        <div class="perm-card">
+          <div class="icon">🌐</div>
+          <div class="name">Internet Access</div>
+          <div class="desc">Required to connect to Firebase services and Google Maps for route optimisation and geocoding.</div>
+          <span class="badge">Required</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5. THIRD-PARTY SERVICES ── -->
+    <section id="third-party">
+      <h2>5. Third-Party Services</h2>
+      <p>1Route integrates the following third-party services. Each has its own privacy policy governing their data handling.</p>
+
+      <div class="third-party-list">
+        <div class="tp-item">
+          <div class="tp-name">🔥 Firebase (Google LLC)</div>
+          <div class="tp-desc">
+            We use Firebase Authentication (account sign-in), Cloud Firestore (delivery and route data storage),
+            and Firebase Cloud Messaging (push notifications). Data is processed by Google on servers in the
+            United States and other regions.
+            <br /><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy Policy →</a>
+          </div>
+        </div>
+        <div class="tp-item">
+          <div class="tp-name">🗺 Google Maps Platform (Google LLC)</div>
+          <div class="tp-desc">
+            The App uses the Google Maps Directions API to optimise multi-stop delivery routes and the Google Maps
+            SDK to render the in-app map. Delivery addresses are sent to Google's servers to compute route
+            geometry. This is governed by Google's Privacy Policy.
+            <br /><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a>
+          </div>
+        </div>
+        <div class="tp-item">
+          <div class="tp-name">🔑 Google Sign-In (Google LLC)</div>
+          <div class="tp-desc">
+            If you sign in with Google, your name, email, and profile photo are shared with us by Google and
+            stored in Firebase Authentication. We do not access your Google Drive, Gmail, or any other Google services.
+            <br /><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a>
+          </div>
+        </div>
+        <div class="tp-item">
+          <div class="tp-name">🍎 Apple App Store / 🤖 Google Play</div>
+          <div class="tp-desc">
+            The platform app stores may provide anonymised crash reports and download analytics to us. This data
+            cannot identify you individually and is governed by Apple's and Google's respective policies.
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:16px;">No advertising SDKs, no third-party analytics SDKs, and no data broker integrations are used.</p>
+    </section>
+
+    <!-- ── 6. INFORMATION SHARING ── -->
+    <section id="sharing">
+      <h2>6. Information Sharing and Disclosure</h2>
+      <p>We <strong>do not sell, rent, or share</strong> your personal information with third parties for their own purposes.</p>
+      <p>Limited disclosure may occur only in these circumstances:</p>
+      <ul>
+        <li>Compliance with applicable law or a valid legal process (court order, subpoena)</li>
+        <li>Protecting the rights, property, or safety of users, AshCore Labs, or others</li>
+        <li>As required by the third-party services listed in Section 5 to operate their features (e.g., sending an address to Google Maps to compute a route)</li>
+        <li>Anonymised, aggregated data that cannot identify any individual</li>
+      </ul>
+      <p>There are no advertising partners. Your data is never used for ad targeting.</p>
+    </section>
+
+    <!-- ── 7. DATA SECURITY ── -->
+    <section id="security">
+      <h2>7. Data Security</h2>
+      <p>We take reasonable steps to protect your information:</p>
+      <ul>
+        <li><strong>Cloud data:</strong> Firebase Firestore data is encrypted at rest and in transit using TLS.</li>
+        <li><strong>Local data:</strong> Route history and pending stops are stored via <code>AsyncStorage</code>, protected by your device's own encryption (iOS Data Protection / Android Keystore).</li>
+        <li><strong>Authentication:</strong> Account access is managed by Firebase Authentication, which supports secure token-based sessions.</li>
+        <li><strong>API keys:</strong> Google Maps API keys are restricted by platform and bundle ID to prevent unauthorised use.</li>
+      </ul>
+      <p>
+        No security system is impenetrable. If you believe your account has been compromised, please contact us
+        immediately at <a href="mailto:hello@ashcorelabs.com">hello@ashcorelabs.com</a>.
+      </p>
+    </section>
+
+    <!-- ── 8. DATA RETENTION ── -->
+    <section id="retention">
+      <h2>8. Data Retention</h2>
+      <ul>
+        <li><strong>Account data:</strong> Retained while your account is active. Deleted within 30 days of account deletion upon request.</li>
+        <li><strong>Delivery &amp; route data in Firestore:</strong> Retained while your account is active. You can delete individual deliveries within the App.</li>
+        <li><strong>Local route history:</strong> Stored on your device until you delete it in the App or uninstall the App.</li>
+        <li><strong>FCM tokens:</strong> Retained while your account is active; invalidated when you sign out.</li>
+        <li><strong>Location data:</strong> Not stored. Location is read from the device sensor in real time and is not persisted on our servers.</li>
+      </ul>
+    </section>
+
+    <!-- ── 9. YOUR RIGHTS ── -->
+    <section id="rights">
+      <h2>9. Your Rights</h2>
+      <p>Depending on your region, you may have the following rights regarding your personal data:</p>
+      <ul>
+        <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
+        <li><strong>Correction:</strong> Update inaccurate data (account details can be changed in your Google account settings).</li>
+        <li><strong>Deletion:</strong> Request deletion of your account and associated data. Local history can be deleted directly in the App; cloud data is deleted within 30 days of your request.</li>
+        <li><strong>Revoke permissions:</strong> Revoke location, notification, or camera access at any time in your device Settings.</li>
+        <li><strong>Portability:</strong> Request your delivery history in a machine-readable format.</li>
+      </ul>
+      <p>
+        To exercise any of these rights, contact us at
+        <a href="mailto:hello@ashcorelabs.com">hello@ashcorelabs.com</a>.
+        We will respond within 30 days.
+      </p>
+    </section>
+
+    <!-- ── 10. CHILDREN'S PRIVACY ── -->
+    <section id="children">
+      <h2>10. Children's Privacy</h2>
+      <p>
+        1Route is designed for professional delivery drivers and dispatchers and is not directed at children
+        under 13 (or the applicable minimum age in your jurisdiction). We do not knowingly collect personal
+        information from children. If you believe a child has provided us with personal information, please
+        contact us at <a href="mailto:hello@ashcorelabs.com">hello@ashcorelabs.com</a> and we will delete it promptly.
+      </p>
+    </section>
+
+    <!-- ── 11. CHANGES ── -->
+    <section id="changes">
+      <h2>11. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy to reflect new features or legal requirements. The "Last Updated"
+        date at the top of this page will always reflect the most recent revision. For material changes, we
+        will notify you via a push notification or an in-app banner. Continued use of the App after changes
+        are posted constitutes acceptance of the updated policy.
+      </p>
+    </section>
+
+    <!-- ── 12. CONTACT ── -->
+    <section id="contact">
+      <h2>12. Contact Us</h2>
+      <p>Questions, requests, or concerns about this Privacy Policy?</p>
+      <p>
+        📧 <a href="mailto:hello@ashcorelabs.com">hello@ashcorelabs.com</a><br />
+        🏢 <strong>AshCore Labs</strong>
+      </p>
+      <p style="margin-top:12px;">We aim to respond to all privacy enquiries within <strong>30 days</strong>.</p>
+    </section>
+
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-brand">
+      <div class="mini-orb"></div>
+      <span>1Route by <strong>AshCore Labs</strong></span>
+    </div>
+    <p style="margin-top:10px;">
+      Smart Delivery Routing · iOS &amp; Android
+    </p>
+    <p style="margin-top:6px;">
+      <a href="mailto:hello@ashcorelabs.com">hello@ashcorelabs.com</a>
+    </p>
+  </footer>
+
+</body>
+</html>
