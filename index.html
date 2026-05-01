@@ -214,7 +214,7 @@
   <header>
     <div class="orb">🚐</div>
     <h1>1<span>Route</span></h1>
-    <p>Privacy Policy &nbsp;·&nbsp; iOS &amp; Android &nbsp;·&nbsp; Last Updated: April 14, 2026</p>
+    <p>Privacy Policy &nbsp;·&nbsp; iOS &amp; Android &nbsp;·&nbsp; Last Updated: April 30, 2026</p>
   </header>
 
   <div class="wrap">
@@ -222,8 +222,9 @@
     <!-- ── SUMMARY NOTICE ── -->
     <div class="notice">
       🔒 <strong>Short version:</strong> 1Route uses your <strong>location</strong> to optimise delivery routes and stores
-      route &amp; delivery data in the cloud so your progress is never lost. We collect only what is needed to run the app,
-      show no ads, and never sell your data.
+      route &amp; delivery data in the cloud so your progress is never lost. We collect only what is needed to run the app
+      and never sell your data. <strong>Free tier users may see ads</strong> served by Google AdMob — Pro subscribers
+      never see ads.
     </div>
 
     <!-- ── TABLE OF CONTENTS ── -->
@@ -268,10 +269,17 @@
 
       <h3>2.1 Account Information</h3>
       <p>
-        When you sign in, we collect the information needed to create your account. You may sign in using
-        <strong>Google Sign-In</strong>, in which case we receive your name, email address, and profile photo
-        from Google. This data is stored in Firebase Authentication and used solely to identify your account
-        within the App.
+        When you create an account, we collect your <strong>email address</strong> and a securely hashed version
+        of your <strong>password</strong>. Your email is used to identify your account and enable password reset
+        functionality. Your password is never stored in plain text — it is hashed using industry-standard
+        encryption (SCRYPT algorithm) via Firebase Authentication. Account data is stored in Firebase
+        Authentication and used solely to identify your account within the App.
+      </p>
+      <p>
+        <strong>Google Sign-In:</strong> You may also sign in using your Google account. In this case, we receive
+        your <strong>name</strong>, <strong>email address</strong>, and <strong>profile photo</strong> from Google,
+        which are stored in Firebase Authentication. We do not access your Google Drive, Gmail, or any other
+        Google services.
       </p>
 
       <h3>2.2 Precise Location (GPS)</h3>
@@ -299,29 +307,69 @@
       <h3>2.4 Route History</h3>
       <p>
         Completed route runs — including stop addresses, outcomes (delivered / failed), distance, and duration —
-        are saved locally on your device. This history is not uploaded to our servers unless you explicitly
-        share it.
+        are saved <strong>both locally on your device and in Firebase Firestore</strong>, linked to your account.
+        This allows you to access your delivery history across devices and after app reinstallation. You can
+        delete individual history entries or clear all history from within the App.
       </p>
 
-      <h3>2.5 Push Notification Tokens</h3>
+      <h3>2.5 Favorite Addresses</h3>
+      <p>
+        You can save frequently-used delivery addresses as "favorites" for quick access. These addresses
+        (including custom labels, categories like Home/Work/Delivery, and coordinates) are stored in
+        <strong>Firebase Firestore</strong> linked to your account and synced across all your devices.
+        You can add, edit, or delete favorites at any time from within the App.
+      </p>
+
+      <h3>2.6 Push Notification Tokens</h3>
       <p>
         Firebase Cloud Messaging (FCM) assigns your device a token used to send you push notifications
         (e.g., new delivery assignments). This token is stored in Firestore linked to your account and is
         refreshed automatically by the FCM SDK.
       </p>
 
-      <h3>2.6 Diagnostic Data</h3>
+      <h3>2.7 Diagnostic Data</h3>
       <p>
         Google Firebase and the platform app stores (Apple App Store / Google Play) may provide anonymised
         crash reports and usage statistics. This data cannot identify you individually.
       </p>
 
-      <h3>2.7 What We Do Not Collect</h3>
+      <h3>2.8 Subscription &amp; Purchase Data</h3>
+      <p>
+        If you purchase a 1Route Pro subscription or lifetime plan, your purchase is processed by
+        <strong>Apple App Store</strong>. We do not receive or store your payment card details.
+        We use <strong>RevenueCat</strong> to verify your subscription status and entitlements across
+        devices. RevenueCat may receive your app user ID and purchase receipt for this purpose.
+        See Section 5 for RevenueCat's privacy policy.
+      </p>
+
+      <h3>2.9 Advertising Data (Free Tier Only)</h3>
+      <p>
+        Free-tier users of 1Route may see banner advertisements served by <strong>Google AdMob</strong>.
+        To serve ads, Google AdMob may collect and process:
+      </p>
+      <ul>
+        <li>Your device's advertising identifier (IDFA on iOS) — <em>only if you grant App Tracking Transparency (ATT) permission</em></li>
+        <li>General device information (model, OS version) for ad compatibility</li>
+        <li>Approximate location (country/region) for regional ad targeting</li>
+        <li>Ad interaction events (impressions, clicks)</li>
+      </ul>
+      <p>
+        On iOS 14.5+, you will be shown Apple's App Tracking Transparency (ATT) prompt before any
+        personalised ad tracking begins. If you decline, only non-personalised ads are shown
+        (<code>requestNonPersonalizedAdsOnly: true</code>). <strong>Pro subscribers never see ads</strong> and
+        AdMob is not initialised for their sessions.
+      </p>
+      <p>
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a> &nbsp;·&nbsp;
+        <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob Data Usage →</a>
+      </p>
+
+      <h3>2.10 What We Do Not Collect</h3>
       <ul>
         <li>No background location when the App is not in use</li>
-        <li>No contacts, photos, camera, or microphone access</li>
-        <li>No advertising identifiers (IDFA / GAID)</li>
-        <li>No cross-app or cross-website tracking</li>
+        <li>No contacts or microphone access</li>
+        <li>No advertising identifiers (IDFA) <em>unless ATT permission is granted for ad personalisation</em></li>
+        <li>No cross-app or cross-website tracking without explicit ATT consent</li>
         <li>No payment card or banking information</li>
       </ul>
     </section>
@@ -330,10 +378,13 @@
     <section id="use">
       <h2>3. How We Use Information</h2>
       <ul>
-        <li><strong>Account information</strong> — to authenticate you and associate your routes and deliveries with your account.</li>
+        <li><strong>Account information</strong> — to authenticate you, enable password reset via email, and associate your routes, deliveries, and favorites with your account.</li>
         <li><strong>Location</strong> — to set the route origin, show your position on the map, and hand off navigation to your preferred map app. Never used for advertising or tracking.</li>
         <li><strong>Delivery &amp; route data</strong> — to display your stops, track progress, persist an in-progress route across app restarts, and build your delivery history.</li>
+        <li><strong>Favorite addresses</strong> — to provide quick access to frequently-used addresses and sync them across your devices.</li>
         <li><strong>FCM token</strong> — to deliver push notifications (delivery assignments, status updates).</li>
+        <li><strong>Subscription data</strong> — to verify your Pro entitlement and unlock premium features across devices.</li>
+        <li><strong>Advertising data (free tier)</strong> — Google AdMob uses device and, if consented, advertising identifiers to serve relevant banner ads to free-tier users. Pro users are never shown ads.</li>
         <li><strong>Diagnostic data</strong> — to identify and fix crashes and technical issues.</li>
       </ul>
       <p>We do not use any data for advertising, profiling, or any purpose beyond operating the App.</p>
@@ -360,7 +411,13 @@
         <div class="perm-card">
           <div class="icon">📷</div>
           <div class="name">Camera</div>
-          <div class="desc">Used to scan delivery labels and barcodes when adding stops. Photos are not stored or transmitted.</div>
+          <div class="desc">Used to scan delivery labels and capture proof of delivery photos. Photos are not stored on our servers.</div>
+          <span class="badge optional">Optional</span>
+        </div>
+        <div class="perm-card">
+          <div class="icon">🖼️</div>
+          <div class="name">Photo Library</div>
+          <div class="desc">Used to select a photo from your library to extract a delivery address. Photos are processed on-device and not uploaded.</div>
           <span class="badge optional">Optional</span>
         </div>
         <div class="perm-card">
@@ -381,9 +438,10 @@
         <div class="tp-item">
           <div class="tp-name">🔥 Firebase (Google LLC)</div>
           <div class="tp-desc">
-            We use Firebase Authentication (account sign-in), Cloud Firestore (delivery and route data storage),
-            and Firebase Cloud Messaging (push notifications). Data is processed by Google on servers in the
-            United States and other regions.
+            We use Firebase Authentication (email/password account sign-in with password reset functionality),
+            Cloud Firestore (delivery data, route history, and favorite addresses storage), and Firebase Cloud
+            Messaging (push notifications). All data is encrypted in transit and at rest. Data is processed by
+            Google on servers in the United States and other regions.
             <br /><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy Policy →</a>
           </div>
         </div>
@@ -399,9 +457,31 @@
         <div class="tp-item">
           <div class="tp-name">🔑 Google Sign-In (Google LLC)</div>
           <div class="tp-desc">
-            If you sign in with Google, your name, email, and profile photo are shared with us by Google and
-            stored in Firebase Authentication. We do not access your Google Drive, Gmail, or any other Google services.
+            If you sign in with Google, your name, email, and profile photo are shared with us by Google
+            and stored in Firebase Authentication. We do not access your Google Drive, Gmail, or any other
+            Google services.
             <br /><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a>
+          </div>
+        </div>
+        <div class="tp-item">
+          <div class="tp-name">� Google AdMob (Google LLC)</div>
+          <div class="tp-desc">
+            Free-tier users may see banner advertisements served by Google AdMob. AdMob may collect device
+            information and, if App Tracking Transparency (ATT) permission is granted on iOS, your device's
+            advertising identifier (IDFA) to serve personalised ads. If ATT is declined, only
+            non-personalised ads are shown. <strong>Pro subscribers never see ads.</strong>
+            <br /><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a>
+            &nbsp;·&nbsp;
+            <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob Data Usage →</a>
+          </div>
+        </div>
+        <div class="tp-item">
+          <div class="tp-name">�💳 RevenueCat, Inc.</div>
+          <div class="tp-desc">
+            We use RevenueCat to manage in-app subscriptions and verify Pro entitlements. RevenueCat receives
+            your app user ID and Apple purchase receipts to validate your subscription status. RevenueCat does
+            not receive your payment card details. Data is processed on servers in the United States.
+            <br /><a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy →</a>
           </div>
         </div>
         <div class="tp-item">
@@ -413,7 +493,7 @@
         </div>
       </div>
 
-      <p style="margin-top:16px;">No advertising SDKs, no third-party analytics SDKs, and no data broker integrations are used.</p>
+      <p style="margin-top:16px;">No third-party analytics SDKs or data broker integrations are used. Google AdMob is the only advertising SDK and is only active for free-tier users.</p>
     </section>
 
     <!-- ── 6. INFORMATION SHARING ── -->
@@ -435,9 +515,9 @@
       <h2>7. Data Security</h2>
       <p>We take reasonable steps to protect your information:</p>
       <ul>
-        <li><strong>Cloud data:</strong> Firebase Firestore data is encrypted at rest and in transit using TLS.</li>
-        <li><strong>Local data:</strong> Route history and pending stops are stored via <code>AsyncStorage</code>, protected by your device's own encryption (iOS Data Protection / Android Keystore).</li>
-        <li><strong>Authentication:</strong> Account access is managed by Firebase Authentication, which supports secure token-based sessions.</li>
+        <li><strong>Cloud data:</strong> Firebase Firestore data (deliveries, route history, favorites) is encrypted at rest and in transit using TLS.</li>
+        <li><strong>Local data:</strong> Data cached locally via <code>AsyncStorage</code> is protected by your device's own encryption (iOS Data Protection / Android Keystore).</li>
+        <li><strong>Authentication:</strong> Passwords are hashed using SCRYPT algorithm. Account access is managed by Firebase Authentication with secure token-based sessions.</li>
         <li><strong>API keys:</strong> Google Maps API keys are restricted by platform and bundle ID to prevent unauthorised use.</li>
       </ul>
       <p>
@@ -451,8 +531,9 @@
       <h2>8. Data Retention</h2>
       <ul>
         <li><strong>Account data:</strong> Retained while your account is active. Deleted within 30 days of account deletion upon request.</li>
-        <li><strong>Delivery &amp; route data in Firestore:</strong> Retained while your account is active. You can delete individual deliveries within the App.</li>
-        <li><strong>Local route history:</strong> Stored on your device until you delete it in the App or uninstall the App.</li>
+        <li><strong>Delivery &amp; route data in Firestore:</strong> Retained while your account is active and synced across devices. You can delete individual deliveries or history entries within the App.</li>
+        <li><strong>Favorite addresses in Firestore:</strong> Retained while your account is active and synced across devices. You can edit or delete favorites at any time within the App.</li>
+        <li><strong>Local cached data:</strong> Route and delivery data cached on your device is automatically deleted when you uninstall the App.</li>
         <li><strong>FCM tokens:</strong> Retained while your account is active; invalidated when you sign out.</li>
         <li><strong>Location data:</strong> Not stored. Location is read from the device sensor in real time and is not persisted on our servers.</li>
       </ul>
@@ -464,10 +545,10 @@
       <p>Depending on your region, you may have the following rights regarding your personal data:</p>
       <ul>
         <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
-        <li><strong>Correction:</strong> Update inaccurate data (account details can be changed in your Google account settings).</li>
-        <li><strong>Deletion:</strong> Request deletion of your account and associated data. Local history can be deleted directly in the App; cloud data is deleted within 30 days of your request.</li>
+        <li><strong>Correction:</strong> Update your email address or reset your password through the App's account settings.</li>
+        <li><strong>Deletion:</strong> Request deletion of your account and all associated data (deliveries, history, favorites). Cloud data is deleted within 30 days of your request.</li>
         <li><strong>Revoke permissions:</strong> Revoke location, notification, or camera access at any time in your device Settings.</li>
-        <li><strong>Portability:</strong> Request your delivery history in a machine-readable format.</li>
+        <li><strong>Portability:</strong> Request your delivery history and favorites in a machine-readable format.</li>
       </ul>
       <p>
         To exercise any of these rights, contact us at
