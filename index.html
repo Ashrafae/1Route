@@ -214,17 +214,16 @@
   <header>
     <div class="orb">🚐</div>
     <h1>1<span>Route</span></h1>
-    <p>Privacy Policy &nbsp;·&nbsp; iOS &amp; Android &nbsp;·&nbsp; Last Updated: April 30, 2026</p>
+    <p>Privacy Policy &nbsp;·&nbsp; iOS &amp; Android &nbsp;·&nbsp; Last Updated: December 3, 2026</p>
   </header>
 
   <div class="wrap">
 
     <!-- ── SUMMARY NOTICE ── -->
     <div class="notice">
-      🔒 <strong>Short version:</strong> 1Route uses your <strong>location</strong> to optimise delivery routes and stores
-      route &amp; delivery data in the cloud so your progress is never lost. We collect only what is needed to run the app
-      and never sell your data. <strong>Free tier users may see ads</strong> served by Google AdMob — Pro subscribers
-      never see ads.
+      🔒 <strong>Short version:</strong> 1Route uses your location and delivery addresses to plan routes.
+      Sign in to sync route history and favorites. Free users may see banner ads served by Google AdMob.
+      Pro users do not see banner ads.
     </div>
 
     <!-- ── TABLE OF CONTENTS ── -->
@@ -255,10 +254,8 @@
         iOS or Android.
       </p>
       <p>
-        1Route is a smart delivery routing app that helps dispatchers build optimised multi-stop routes and
-        helps drivers navigate them stop-by-stop with live progress tracking. To do this effectively, the App
-        uses your device location, stores route and delivery data in the cloud, and sends push notifications.
-        We collect only what is strictly necessary to provide these features.
+        1Route helps delivery drivers plan routes and track progress through their stops.
+        It uses your location when you choose location-based features and offers cloud sync for signed-in users.
       </p>
       <p>By using the App you agree to the practices described in this policy.</p>
     </section>
@@ -305,33 +302,32 @@
 
       <h3>2.3 Delivery &amp; Route Data</h3>
       <p>
-        Delivery stops (addresses, customer names, phone numbers, delivery amounts) and route progress
-        (current stop index, completed/failed stop IDs) are stored in <strong>Firebase Firestore</strong> and
-        locally on your device via <code>AsyncStorage</code>. This data is linked to your account so your
-        progress is preserved across devices and app restarts.
+        Pending stops and in-progress routes are saved on your device. You can plan a route as a guest.
+        If you sign in, 1Route can sync your completed route history and favorites through Firebase.
+        Route records can include addresses, customer names, phone numbers, delivery amounts, and stop outcomes.
+        On a shared device, guest data and each signed-in account have separate saved work.
       </p>
 
       <h3>2.4 Route History</h3>
       <p>
         Completed route runs — including stop addresses, outcomes (delivered / failed), distance, and duration —
-        are saved <strong>both locally on your device and in Firebase Firestore</strong>, linked to your account.
-        This allows you to access your delivery history across devices and after app reinstallation. You can
+        are saved on your device. When you sign in, recent route history can sync through <strong>Firebase Firestore</strong> so you can access it on another device. You can
         delete individual history entries or clear all history from within the App.
       </p>
 
       <h3>2.5 Favorite Addresses</h3>
       <p>
         You can save frequently-used delivery addresses as "favorites" for quick access. These addresses
-        (including custom labels, categories like Home/Work/Delivery, and coordinates) are stored in
-        <strong>Firebase Firestore</strong> linked to your account and synced across all your devices.
+        (including custom labels, categories and coordinates) are saved on your device and can sync through <strong>Firebase Firestore</strong> when you sign in.
         You can add, edit, or delete favorites at any time from within the App.
       </p>
 
-      <h3>2.6 Push Notification Tokens</h3>
+      <h3>2.6 Voice and Label Entry</h3>
       <p>
-        Firebase Cloud Messaging (FCM) assigns your device a token used to send you push notifications
-        (e.g., new delivery assignments). This token is stored in Firestore linked to your account and is
-        refreshed automatically by the FCM SDK.
+        If you choose voice entry, the app uses the microphone and the device's speech recognition service.
+        Depending on your device, language, and settings, the platform may process speech online.
+        1Route does not retain microphone recordings. The recognised address text is sent to Google Maps Platform
+        to find matching addresses. Label scanning extracts text on your device from the photo you choose.
       </p>
 
       <h3>2.7 Diagnostic Data</h3>
@@ -355,16 +351,13 @@
         To serve ads, Google AdMob may collect and process:
       </p>
       <ul>
-        <li>Your device's advertising identifier (IDFA on iOS) — <em>only if you grant App Tracking Transparency (ATT) permission</em></li>
         <li>General device information (model, OS version) for ad compatibility</li>
-        <li>Approximate location (country/region) for regional ad targeting</li>
+        <li>Approximate location inferred from network data for regional ad delivery</li>
         <li>Ad interaction events (impressions, clicks)</li>
       </ul>
       <p>
-        On iOS 14.5+, you will be shown Apple's App Tracking Transparency (ATT) prompt before any
-        personalised ad tracking begins. If you decline, only non-personalised ads are shown
-        (<code>requestNonPersonalizedAdsOnly: true</code>). <strong>Pro subscribers never see ads</strong> and
-        AdMob is not initialised for their sessions.
+        1Route requests non-personalised banner ads for the free tier after checking advertising consent.
+        You can review available privacy choices in Settings. Pro users do not receive ad requests.
       </p>
       <p>
         <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a> &nbsp;·&nbsp;
@@ -374,9 +367,7 @@
       <h3>2.10 What We Do Not Collect</h3>
       <ul>
         <li>No background location when the App is not in use</li>
-        <li>No contacts or microphone access</li>
-        <li>No advertising identifiers (IDFA) <em>unless ATT permission is granted for ad personalisation</em></li>
-        <li>No cross-app or cross-website tracking without explicit ATT consent</li>
+        <li>No access to your device contacts</li>
         <li>No payment card or banking information</li>
       </ul>
     </section>
@@ -389,12 +380,10 @@
         <li><strong>Location</strong> — to set the route origin, show your position on the map, and hand off navigation to your preferred map app. Never used for advertising or tracking.</li>
         <li><strong>Delivery &amp; route data</strong> — to display your stops, track progress, persist an in-progress route across app restarts, and build your delivery history.</li>
         <li><strong>Favorite addresses</strong> — to provide quick access to frequently-used addresses and sync them across your devices.</li>
-        <li><strong>FCM token</strong> — to deliver push notifications (delivery assignments, status updates).</li>
         <li><strong>Subscription data</strong> — to verify your Pro entitlement and unlock premium features across devices.</li>
-        <li><strong>Advertising data (free tier)</strong> — Google AdMob uses device and, if consented, advertising identifiers to serve relevant banner ads to free-tier users. Pro users are never shown ads.</li>
+        <li><strong>Advertising data (free tier)</strong> — Google AdMob may process device information and ad interactions to serve and measure free-tier banner ads.</li>
         <li><strong>Diagnostic data</strong> — to identify and fix crashes and technical issues.</li>
       </ul>
-      <p>We do not use any data for advertising, profiling, or any purpose beyond operating the App.</p>
     </section>
 
     <!-- ── 4. APP PERMISSIONS ── -->
@@ -407,7 +396,7 @@
           <div class="icon">📍</div>
           <div class="name">Precise Location</div>
           <div class="desc">Used to set the route start point from your current position and to show your location on the delivery map while on duty.</div>
-          <span class="badge">Required for routing</span>
+          <span class="badge optional">Optional</span>
         </div>
         <div class="perm-card">
           <div class="icon">🔔</div>
@@ -425,6 +414,12 @@
           <div class="icon">🖼️</div>
           <div class="name">Photo Library</div>
           <div class="desc">Used to select a photo from your library to extract a delivery address. Photos are processed on-device and not uploaded.</div>
+          <span class="badge optional">Optional</span>
+        </div>
+        <div class="perm-card">
+          <div class="icon">🎙️</div>
+          <div class="name">Microphone and Speech Recognition</div>
+          <div class="desc">Used when you choose voice address entry. Your device’s speech service may process speech online, depending on your device, language, and settings.</div>
           <span class="badge optional">Optional</span>
         </div>
         <div class="perm-card">
@@ -446,8 +441,7 @@
           <div class="tp-name">🔥 Firebase (Google LLC)</div>
           <div class="tp-desc">
             We use Firebase Authentication (email/password account sign-in with password reset functionality),
-            Cloud Firestore (delivery data, route history, and favorite addresses storage), and Firebase Cloud
-            Messaging (push notifications). All data is encrypted in transit and at rest. Data is processed by
+            and Cloud Firestore (route history and favorites for signed-in users). Firebase protects data in transit and at rest. Data is processed by
             Google on servers in the United States and other regions.
             <br /><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy Policy →</a>
           </div>
@@ -455,9 +449,9 @@
         <div class="tp-item">
           <div class="tp-name">🗺 Google Maps Platform (Google LLC)</div>
           <div class="tp-desc">
-            The App uses the Google Maps Directions API to optimise multi-stop delivery routes and the Google Maps
-            SDK to render the in-app map. Delivery addresses are sent to Google's servers to compute route
-            geometry. This is governed by Google's Privacy Policy.
+            Google Maps Platform receives address text and coordinates to search for addresses, calculate routes,
+            and find nearby fuel stations. Opening an external navigation app or a Google search for fuel prices
+            passes the selected destination or search terms to that service.
             <br /><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a>
           </div>
         </div>
@@ -471,19 +465,17 @@
           </div>
         </div>
         <div class="tp-item">
-          <div class="tp-name">� Google AdMob (Google LLC)</div>
+          <div class="tp-name">Google AdMob (Google LLC)</div>
           <div class="tp-desc">
-            Free-tier users may see banner advertisements served by Google AdMob. AdMob may collect device
-            information and, if App Tracking Transparency (ATT) permission is granted on iOS, your device's
-            advertising identifier (IDFA) to serve personalised ads. If ATT is declined, only
-            non-personalised ads are shown. <strong>Pro subscribers never see ads.</strong>
+            Free-tier users may see non-personalised banners. Google may process device information, approximate
+            location inferred from network data, and ad interactions for delivery, measurement, and fraud prevention.
             <br /><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy →</a>
             &nbsp;·&nbsp;
             <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob Data Usage →</a>
           </div>
         </div>
         <div class="tp-item">
-          <div class="tp-name">�💳 RevenueCat, Inc.</div>
+          <div class="tp-name">💳 RevenueCat, Inc.</div>
           <div class="tp-desc">
             We use RevenueCat to manage in-app subscriptions and verify Pro entitlements. RevenueCat receives
             your app user ID and Apple purchase receipts to validate your subscription status. RevenueCat does
@@ -514,7 +506,7 @@
         <li>As required by the third-party services listed in Section 5 to operate their features (e.g., sending an address to Google Maps to compute a route)</li>
         <li>Anonymised, aggregated data that cannot identify any individual</li>
       </ul>
-      <p>There are no advertising partners. Your data is never used for ad targeting.</p>
+      <p>Google AdMob serves non-personalised banners for free users and may process the advertising data described in Sections 2 and 5. 1Route does not send delivery addresses or saved routes to AdMob.</p>
     </section>
 
     <!-- ── 7. DATA SECURITY ── -->
@@ -523,9 +515,8 @@
       <p>We take reasonable steps to protect your information:</p>
       <ul>
         <li><strong>Cloud data:</strong> Firebase Firestore data (deliveries, route history, favorites) is encrypted at rest and in transit using TLS.</li>
-        <li><strong>Local data:</strong> Data cached locally via <code>AsyncStorage</code> is protected by your device's own encryption (iOS Data Protection / Android Keystore).</li>
+        <li><strong>Local data:</strong> Local data is stored inside the app’s device storage. The app encrypts route history and favorites using a key stored in the platform Keychain or Keystore.</li>
         <li><strong>Authentication:</strong> Passwords are hashed using SCRYPT algorithm. Account access is managed by Firebase Authentication with secure token-based sessions.</li>
-        <li><strong>API keys:</strong> Google Maps API keys are restricted by platform and bundle ID to prevent unauthorised use.</li>
       </ul>
       <p>
         No security system is impenetrable. If you believe your account has been compromised, please contact us
@@ -541,8 +532,7 @@
         <li><strong>Delivery &amp; route data in Firestore:</strong> Retained while your account is active and synced across devices. You can delete individual deliveries or history entries within the App.</li>
         <li><strong>Favorite addresses in Firestore:</strong> Retained while your account is active and synced across devices. You can edit or delete favorites at any time within the App.</li>
         <li><strong>Local cached data:</strong> Route and delivery data cached on your device is automatically deleted when you uninstall the App.</li>
-        <li><strong>FCM tokens:</strong> Retained while your account is active; invalidated when you sign out.</li>
-        <li><strong>Location data:</strong> Not stored. Location is read from the device sensor in real time and is not persisted on our servers.</li>
+        <li><strong>Location data:</strong> 1Route can remember your latest position on this device. Coordinates can also be part of a saved stop or favorite and may be sent to mapping providers to fulfil a request.</li>
       </ul>
     </section>
 
